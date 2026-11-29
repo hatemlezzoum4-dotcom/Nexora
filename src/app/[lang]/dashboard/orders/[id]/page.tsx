@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 import { ArrowLeft, Phone } from "lucide-react";
 import { getDictionary } from "@/i18n/get-dictionary";
 import { href, locales } from "@/i18n/config";
@@ -28,8 +29,30 @@ export async function generateMetadata(props: PageProps<"/[lang]/dashboard/order
   return { title: order?.tracking_number ?? "—" };
 }
 
-export default async function OrderDetailPage(props: PageProps<"/[lang]/dashboard/orders/[id]">) {
-  const order = await findOrder(props.params);
+export default function OrderDetailPage(props: PageProps<"/[lang]/dashboard/orders/[id]">) {
+  // `params` is URL data: it must be read inside <Suspense> so navigation stays instant.
+  return (
+    <Suspense fallback={<OrderDetailSkeleton />}>
+      <OrderDetail params={props.params} />
+    </Suspense>
+  );
+}
+
+function OrderDetailSkeleton() {
+  return (
+    <div className="animate-pulse space-y-6" aria-hidden>
+      <div className="h-4 w-28 rounded bg-gray-200" />
+      <div className="h-8 w-80 max-w-full rounded bg-gray-200" />
+      <div className="grid gap-6 xl:grid-cols-[1fr_360px]">
+        <div className="h-96 rounded-xl bg-white shadow-card" />
+        <div className="h-64 rounded-xl bg-white shadow-card" />
+      </div>
+    </div>
+  );
+}
+
+async function OrderDetail({ params }: { params: PageProps<"/[lang]/dashboard/orders/[id]">["params"] }) {
+  const order = await findOrder(params);
   if (!order) notFound();
   const { locale, dict } = await getDictionary();
   const t = dict.orderDetail;
