@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+@theme {
+  /* NEXORA brand */
+  --color-navy-950: #0a101c;
+  --color-navy-900: #101827;
+  --color-navy-800: #172135;
+  --color-navy-700: #1f2b43;
+  --color-navy-600: #2c3a57;
+  --color-brand: #2563eb;
+  --color-brand-dark: #1d4ed8;
+  --color-brand-soft: #eff4ff;
+  --color-accent: #f97316;
+  --color-accent-soft: #fff4ec;
+  --color-silver: #e5e7eb;
+  --color-canvas: #f6f7fb;
+
+  --font-sans: var(--font-latin), var(--font-arabic), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-display-latin), var(--font-arabic), ui-sans-serif, system-ui, sans-serif;
+
+  --shadow-card: 0 1px 2px rgb(16 24 39 / 0.04), 0 1px 3px rgb(16 24 39 / 0.06);
+  --shadow-float: 0 24px 60px -20px rgb(16 24 39 / 0.35);
+}
+
+:root {
+  color-scheme: light;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #ffffff;
+  color: var(--color-navy-900);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Arabic: prefer the Arabic face first for better glyph metrics. */
+html[dir="rtl"] body {
+  font-family: var(--font-arabic), var(--font-latin), ui-sans-serif, system-ui, sans-serif;
+}
+html[dir="rtl"] .font-display {
+  font-family: var(--font-arabic), var(--font-display-latin), ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Directional icons (arrows, chevrons) flip in RTL. */
+html[dir="rtl"] .rtl-flip {
+  transform: scaleX(-1);
+}
+
+.bg-grid {
+  background-image:
+    linear-gradient(to right, rgb(255 255 255 / 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.05) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Tracking numbers and phone numbers always read left-to-right. */
+.ltr-nums {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
